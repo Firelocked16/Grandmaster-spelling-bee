@@ -38,3 +38,17 @@ let metropolis = "Metropolismorphinegenesisoctahedracontanoquadrameteroidcontert
     let mcheck = 0;
     let minterval = "off";
     metro.onclick = function() {if (mcheck === 0) {cur = metropolis; mcheck = 1; minterval = setInterval(() => {cur = metropolis;}, 100); start.onclick(); time = cur.length * 1000 * (0.95 ** streak);} else {mcheck = 0; lose(); clearInterval(minterval); cur = wordList[Math.floor(Math.random() * wordList.length)];}}
+    let startInterval = null;
+    cur = easyModeOn === false ? wordList[Math.floor(Math.random() * wordList.length)] : easyWordList[Math.floor(Math.random() * easyWordList.length)];
+let game = function() {if (typeCheck === 0) {setInterval(() => {say(cur); typeCheck = 1; time -= 40; timeCounter.innerText = (time/1000).toFixed(2) + "s";}, 40);}}
+    let time = easyModeOn === false ? cur.length * 1000 * (0.95 ** streak) : cur.length * 2000 * (0.9 ** streak);
+    let timer = null;
+    let lose = function() {clearInterval(minterval); check = 0; typeCheck = 0; mcheck = 0; type.value = "loser"; streak = 0; window.speechSynthesis.cancel(); clearInterval(startInterval); window.speechSynthesis.cancel(); cur = easyModeOn === false ? wordList[Math.floor(Math.random() * wordList.length)] : easyWordList[Math.floor(Math.random() * easyWordList.length)]; time = easyModeOn === false ? cur.length * 1000 * (0.95 ** streak) : cur.length * 2000 * (0.9 ** streak); timeCounter.innerText = "Timer"; strshow.innerText = "Streak: 0"; wpmShow.innerText = "WPM: 0";}
+    start.onclick = function() {if (check === 0) {wordStart = Date.now(); startInterval = setInterval(() => {time -= 40; timeCounter.innerText = (time/1000).toFixed(2) + "s"; check = 1; if (time <= 0) {lose();}}, 40); say(cur);}}
+    let reload = function() {cur = easyModeOn === false ? wordList[Math.floor(Math.random() * wordList.length)] : easyWordList[Math.floor(Math.random() * easyWordList.length)]; wordStart = Date.now(); say(cur); setTimeout(() => {cancel = 1;}, 50);}
+    type.addEventListener("keydown", function(event) {if (event.key === "Enter" && type.value.toLowerCase() === cur.toLowerCase()) {wpmShow.innerText = "WPM: " + Math.round((cur.length / 5) / ((Date.now() - wordStart) / 60000)); type.value = ""; repeatCounter = 0; cancel = 0; reload(); streak += 1; strshow.innerText = "Streak: " + streak;  time = easyModeOn === false ? cur.length * 1000 * (0.95 ** streak) : cur.length * 2000 * (0.9 ** streak); repeat.innerText = "Repeat word Repeats: " + (3-repeatCounter).toFixed(0) + " left";}if (event.key === "Enter" && type.value.toLowerCase() != cur.toLowerCase() && cancel === 1) {lose();}})
+    
+    ez.onclick = function() {if (easyModeOn === false) {easyModeOn = true; ez.innerText = "EASY"; cur = easyModeOn === false ? wordList[Math.floor(Math.random() * wordList.length)] : easyWordList[Math.floor(Math.random() * easyWordList.length)]; ez.style.backgroundColor = "green"; window.speechSynthesis.cancel(); wordStart = Date.now(); say(cur);} else {easyModeOn = false; ez.innerText = "HARD MODE"; cur = easyModeOn === false ? wordList[Math.floor(Math.random() * wordList.length)] : easyWordList[Math.floor(Math.random() * easyWordList.length)]; ez.style.backgroundColor = "red"; window.speechSynthesis.cancel(); wordStart = Date.now(); say(cur);}}
+repeat.onclick = function() {if (2 >= repeatCounter) {repeatCounter++; window.speechSynthesis.cancel(); say(cur); repeat.innerText = "Repeat word Repeats: " + (3-repeatCounter).toFixed(0) + " left";}}
+  </script>
+</html>
